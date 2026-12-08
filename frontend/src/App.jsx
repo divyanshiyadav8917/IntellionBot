@@ -8,7 +8,7 @@ import Header from "./components/Header";
 
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Chat from "./pages/Chat";
+import Chat from "./pages/chat";
 import ChatHistory from "./pages/ChatHistory";
 
 import Community from "./pages/Community";
