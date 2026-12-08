@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { dummyChats } from "../assets/assets";
@@ -24,8 +25,9 @@ export const AppContextProvider = ({ children }) => {
   const [chats, setChats] = useState([]);
   const [selectedChat, setSelectedChat] = useState(null);
 
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") || "light"
+  // Dark mode is the default theme
+  const [theme, setTheme] = useState(() =>
+    localStorage.getItem("theme") || "dark"
   );
 
   const [messages, setMessages] = useState([]);
@@ -79,18 +81,14 @@ export const AppContextProvider = ({ children }) => {
     return updatedData.count;
   };
 
-  // Theme
+  // Apply Theme
   useEffect(() => {
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark"
-    );
+    const isDark = theme === "dark";
 
-    document.body.style.backgroundColor =
-      theme === "dark" ? "#000" : "#fff";
+    document.documentElement.classList.toggle("dark", isDark);
 
-    document.body.style.color =
-      theme === "dark" ? "#fff" : "#000";
+    document.body.style.backgroundColor = isDark ? "#000" : "#fff";
+    document.body.style.color = isDark ? "#fff" : "#000";
 
     localStorage.setItem("theme", theme);
   }, [theme]);
